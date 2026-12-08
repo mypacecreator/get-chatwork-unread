@@ -2,12 +2,13 @@ name: Sync Chatwork unread context
 
 on:
   schedule:
-    # 20:10 JST (UTC+9), Sunday through Thursday.
-    # This is 11:10 UTC on the same day. Backup for the next morning.
-    - cron: '10 11 * * 0-4'
-    # 05:10 JST (UTC+9), Monday through Friday in Japan.
-    # This is 20:10 UTC on the preceding Sunday through Thursday.
-    - cron: '10 20 * * 0-4'
+    # Every 3 hours at minute 10 (UTC), every day of the week.
+    # = 09:10, 12:10, 15:10, 18:10, 21:10, 00:10, 03:10, 06:10 JST (UTC+9).
+    # GitHub Actions schedules can be delayed by several hours (and occasionally
+    # skipped), so frequent runs are used instead of a single fixed time.
+    # Each run overwrites the Drive file with the latest unread state.
+    # Review this schedule every 2 months.
+    - cron: '10 */3 * * *'
   workflow_dispatch:
 
 permissions:
